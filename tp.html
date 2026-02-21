@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: 'Open Sans', sans-serif;
+            background:#e9e3e3;
+        }
+
+        /* HEADER */
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:30px 80px;
+        }
+
+        .logo h1{
+            font-family: 'Playfair Display', serif;
+            font-size:36px;
+            color:#3d3d3d;
+        }
+
+        .logo p{
+            font-size:14px;
+            color:#777;
+        }
+
+        nav a{
+            margin-left:40px;
+            text-decoration:none;
+            color:#999;
+            font-weight:500;
+        }
+
+        nav a.active{
+            color:#2bb6b1;
+        }
+
+        /* SECTION PRINCIPALE */
+        .main{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:50px 80px;
+        }
+
+        .photo{
+            width:350px;
+            height:350px;
+            border-radius:50%;
+            overflow:hidden;
+            margin-right:80px;
+        }
+
+        .photo img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .content{
+            max-width:500px;
+        }
+
+        .content h2{
+            font-family: 'Playfair Display', serif;
+            font-size:48px;
+            color:#555;
+        }
+
+        .content h3{
+            font-size:28px;
+            font-weight:300;
+            margin-bottom:30px;
+            color:#666;
+        }
+
+        .buttons{
+            display:flex;
+            gap:30px;
+            margin-bottom:30px;
+        }
+
+        .circle-btn{
+            width:130px;
+            height:130px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-weight:bold;
+            text-align:center;
+            cursor:pointer;
+        }
+
+        .green{ background:#1d7a4c; }
+        .red{ background:#eb0b0b; }
+        .yellow{ background:#d6d42e; }
+
+        .content p{
+            color:#666;
+            font-size:14px;
+            line-height:1.6;
+        }
+        /* SECTIONS DYNAMIQUES */
+        .dynamic-section{
+            display:none;
+            padding:60px 80px;
+            animation:fadeIn 0.5s ease-in-out;
+        }
+
+        .dynamic-section.active{
+            display:block;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            margin-bottom:15px;
+            border-radius:8px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .grid img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+            border-radius:8px;
+        }
+
+        .skill{
+            margin-bottom:20px;
+        }
+
+        .skill-bar{
+            background:#eee;
+            border-radius:20px;
+            overflow:hidden;
+        }
+
+        .skill-bar div{
+            height:10px;
+            background:#2bb6b1;
+        }
+        .email-btn {
+        display: inline-block;
+        background-color: #0072c6;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s ease;
+        }
+
+        .email-btn:hover {
+            background-color: #005fa3;
+            transform: scale(1.05);
+        }
+        /* FOOTER */
+        footer{
+            background:#d40c0c;
+            color:white;
+            padding:30px 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-top:50px;
+        }
+
+        footer div{
+            font-size:14px;
+        }
+
+        footer a{
+            color:white;
+            text-decoration:underline;
+        }
+
+    </style>
+</head>
+<script>
+function showSection(id){
+
+    // cacher toutes les sections
+    const sections = document.querySelectorAll('.dynamic-section');
+    sections.forEach(section => {
+        section.classList.remove('active');
+    });
+
+    // afficher la section choisie
+    document.getElementById(id).classList.add('active');
+
+    // scroll fluide
+    document.getElementById(id).scrollIntoView({
+        behavior:'smooth'
+    });
+}
+</script>
+<body>
+
+<header>
+    <div class="logo">
+        <h1>NKWETCHET NKAMWA CHANEL DILANE</h1>
+        <p>Designer Graphiste</p>
+    </div>
+
+    <nav>
+        <a href="#" class="active">ACCUEIL</a>
+        <a href="#">CV</a>
+        <a href="#">CONTACT</a>
+    </nav>
+</header>
+
+<section class="main">
+
+    <div class="photo">
+        <img src="ma-photo.png" alt="profile" width="1024" height="1024">
+    </div>
+    <div class="content">
+        <h2>Bonjour,</h2>
+        <h3>a propos de moi:</h3>
+
+        <div class="buttons">
+            <div class="circle-btn green" onclick="showSection('cv')">MON<br>CV</div>
+            <div class="circle-btn red" onclick="showSection('realisations')">MES<br>RÉALISATIONS</div>
+            <div class="circle-btn yellow" onclick="showSection('competences')">MES<br>COMPÉTENCES</div>
+        </div>
+
+        <p>
+            Je suis un jeune professionnel dynamique, motivé et 
+        rigoureux. Toujours prêt à relever de nouveaux défis, 
+        j’accorde une grande importance à la qualité et au 
+        sérieux dans mon travail. Étudiant en informatique et 
+        passionné de graphisme, je combine créativité visuelle et 
+        compétences techniques pour concevoir des visuels 
+        efficaces et modernes.
+        </p>
+    </div>
+
+</section>
+<!-- SECTION CV -->
+<section id="cv" class="dynamic-section">
+    <h2>Mon CV</h2>
+    <div class="card">
+        <strong>Formation :</strong> Licence 2 en Informatique
+    </div>
+    <div class="card">
+        <strong>Expérience :</strong> Infographiste Freelance
+    </div>
+</section>
+
+<!-- SECTION RÉALISATIONS -->
+<section id="realisations" class="dynamic-section">
+    <h2>Mes Réalisations</h2>
+
+    <div class="grid">
+        <div class="card">
+            <img src="Allo sanga (1).jpg">
+            <p>Affiche Publicitaire</p>
+        </div>
+        <div class="card">
+            <img src="socadin.jpg">
+            <p>Logo Professionnel</p>
+        </div>
+        <div class="card">
+            <img src="rmj.jpg">
+            <p>Flyer Marketing</p>
+        </div>
+        <div class="card">
+            <img src="pub.png">
+            <p>Affiche Publicitaire</p>
+        </div>
+        <div class="card">
+            <img src="logo-gb.png">
+            <p>Logo Professionnel</p>
+        </div>
+        <div class="card">
+            <img src="marketing.jpg">
+            <p>Flyer Marketing</p>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- SECTION COMPÉTENCES -->
+<section id="competences" class="dynamic-section">
+    <h2>Mes Compétences</h2>
+  <section id="infographie">
+    <h3>Infographie</h3>
+    <div class="skill">
+        <p>Photoshop</p>
+        <div class="skill-bar"><div style="width:90%"></div></div>
+    </div>
+
+    <div class="skill">
+        <p>Illustrator</p>
+        <div class="skill-bar"><div style="width:85%"></div></div>
+    </div>
+  </section>  
+  <section id="developpement web">
+    <h3>Développement web</h3>
+      <div class="skill">
+        <p>HTML & CSS</p>
+        <div class="skill-bar"><div style="width:70%"></div></div>
+    </div>
+    <div class="skill">
+        <p>JAVA & javaScript</p>
+        <div class="skill-bar"><div style="width:70%"></div></div>
+    </div>
+    <div class="skill">
+        <p>PHP</p>
+        <div class="skill-bar"><div style="width:70%"></div></div>
+    </div>
+  </section> 
+  <section id="langue">
+        <h3>Langues</h3>
+        <div class="skill">
+            <p>Francais</p>
+            <div class="skill-bar"><div style="width:95%"></div></div>
+        </div>
+        <div class="skill">
+            <p>Anglais</p>
+            <div class="skill-bar"><div style="width:50%"></div></div>
+        </div>
+    </section>
+</section>
+<footer>
+    <div>
+        <strong id="phone" class="dynamic-strong">Appelez</strong><br>
+        <a href="https://wa.me/237676068043" target="_blank">
+             +237 676 068 043<br>
+        </a>   
+    </div>
+
+    <div>
+        <strong id="mailto" class="dynamic-strong">Email</strong><br>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nkwetchetdilane@gmail.com" target="_blank">
+    nkwetchetdilane@gmail.com
+        </a>
+    </div>
+
+    <div>
+        <strong>© 2026 par NKWETCHET NKAMWA CHANEL DILANE</strong><br>
+    </div>
+</footer>
+
+</body>
+</html>
